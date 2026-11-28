@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-11-27T17:45:09.716Z",
-  "updatedAtFormatted": "27.11.2026, 20:45",
+  "updatedAt": "2026-11-28T16:31:44.377Z",
+  "updatedAtFormatted": "28.11.2026, 19:31",
   "faculties": [
     {
       "value": "2",
@@ -1765,8 +1765,8 @@
     "totalGroups": 76,
     "totalSchedulesSaved": 532,
     "errorsCount": 0,
-    "durationSec": 294.2,
-    "finishedAt": "2026-11-27T17:50:03.312Z"
+    "durationSec": 355.2,
+    "finishedAt": "2026-11-28T16:37:38.733Z"
   },
   "targetWeeks": [
     {
