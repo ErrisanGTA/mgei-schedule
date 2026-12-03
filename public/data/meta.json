@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-11-29T16:39:34.056Z",
-  "updatedAtFormatted": "29.11.2026, 19:39",
+  "updatedAt": "2026-12-03T09:40:58.958Z",
+  "updatedAtFormatted": "03.12.2026, 12:40",
   "faculties": [
     {
       "value": "2",
@@ -1212,12 +1212,12 @@
     {
       "value": "30.11.2026 0:00:00",
       "text": "30.11.2026",
-      "selected": false
+      "selected": true
     },
     {
       "value": "23.11.2026 0:00:00",
       "text": "23.11.2026",
-      "selected": true
+      "selected": false
     },
     {
       "value": "16.11.2026 0:00:00",
@@ -1755,15 +1755,20 @@
       "selected": false
     }
   ],
-  "currentWeek": "23.11.2026 0:00:00",
+  "currentWeek": "30.11.2026 0:00:00",
   "stats": {
     "totalGroups": 76,
     "totalSchedulesSaved": 532,
     "errorsCount": 0,
-    "durationSec": 237.5,
-    "finishedAt": "2026-11-29T16:43:29.914Z"
+    "durationSec": 274.1,
+    "finishedAt": "2026-12-03T09:45:32.231Z"
   },
   "targetWeeks": [
+    {
+      "value": "28.12.2026 0:00:00",
+      "text": "28.12.2026",
+      "selected": false
+    },
     {
       "value": "21.12.2026 0:00:00",
       "text": "21.12.2026",
@@ -1782,21 +1787,16 @@
     {
       "value": "30.11.2026 0:00:00",
       "text": "30.11.2026",
-      "selected": false
+      "selected": true
     },
     {
       "value": "23.11.2026 0:00:00",
       "text": "23.11.2026",
-      "selected": true
+      "selected": false
     },
     {
       "value": "16.11.2026 0:00:00",
       "text": "16.11.2026",
-      "selected": false
-    },
-    {
-      "value": "09.11.2026 0:00:00",
-      "text": "09.11.2026",
       "selected": false
     }
   ]
