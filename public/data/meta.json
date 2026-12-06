@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-05T16:43:59.044Z",
-  "updatedAtFormatted": "05.12.2026, 19:43",
+  "updatedAt": "2026-12-06T16:44:42.819Z",
+  "updatedAtFormatted": "06.12.2026, 19:44",
   "faculties": [
     {
       "value": "2",
@@ -1748,11 +1748,6 @@
       "value": "30.09.2024 0:00:00",
       "text": "30.09.2024",
       "selected": false
-    },
-    {
-      "value": "23.09.2024 0:00:00",
-      "text": "23.09.2024",
-      "selected": false
     }
   ],
   "currentWeek": "30.11.2026 0:00:00",
@@ -1760,8 +1755,8 @@
     "totalGroups": 76,
     "totalSchedulesSaved": 532,
     "errorsCount": 0,
-    "durationSec": 246.3,
-    "finishedAt": "2026-12-05T16:48:04.687Z"
+    "durationSec": 248.7,
+    "finishedAt": "2026-12-06T16:48:50.716Z"
   },
   "targetWeeks": [
     {
