@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-09T22:58:22.064Z",
-  "updatedAtFormatted": "10.12.2026, 01:58",
+  "updatedAt": "2026-12-12T01:01:31.927Z",
+  "updatedAtFormatted": "12.12.2026, 04:01",
   "faculties": [
     {
       "value": "2",
@@ -1170,6 +1170,16 @@
   ],
   "weeks": [
     {
+      "value": "08.02.2027 0:00:00",
+      "text": "08.02.2027",
+      "selected": false
+    },
+    {
+      "value": "01.02.2027 0:00:00",
+      "text": "01.02.2027",
+      "selected": false
+    },
+    {
       "value": "25.01.2027 0:00:00",
       "text": "25.01.2027",
       "selected": false
@@ -1755,8 +1765,8 @@
     "totalGroups": 76,
     "totalSchedulesSaved": 532,
     "errorsCount": 0,
-    "durationSec": 244.6,
-    "finishedAt": "2026-12-09T23:02:26.141Z"
+    "durationSec": 377,
+    "finishedAt": "2026-12-12T01:07:48.361Z"
   },
   "targetWeeks": [
     {
