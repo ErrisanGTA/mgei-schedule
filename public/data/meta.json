@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-13T23:23:12.029Z",
-  "updatedAtFormatted": "14.12.2026, 02:23",
+  "updatedAt": "2026-12-16T18:34:38.550Z",
+  "updatedAtFormatted": "16.12.2026, 21:34",
   "faculties": [
     {
       "value": "2",
@@ -223,19 +223,14 @@
     "2_3_2": [],
     "2_3_3": [],
     "2_3_4": [],
-    "2_3_5": [
-      {
-        "value": "229",
-        "text": "А22ЭТЭ",
-        "selected": false
-      },
+    "2_3_5": [],
+    "2_3_6": [
       {
         "value": "277",
         "text": "А32ТТ1",
         "selected": false
       }
     ],
-    "2_3_6": [],
     "3_2_1": [
       {
         "value": "384",
@@ -749,16 +744,7 @@
       "facName": "Факультет мониторинга окружающей среды",
       "dep": "3",
       "depName": "заочная форма",
-      "course": "5",
-      "groupId": "229",
-      "groupName": "А22ЭТЭ"
-    },
-    {
-      "fac": "2",
-      "facName": "Факультет мониторинга окружающей среды",
-      "dep": "3",
-      "depName": "заочная форма",
-      "course": "5",
+      "course": "6",
       "groupId": "277",
       "groupName": "А32ТТ1"
     },
@@ -1757,11 +1743,11 @@
   ],
   "currentWeek": "14.12.2026 0:00:00",
   "stats": {
-    "totalGroups": 76,
-    "totalSchedulesSaved": 532,
+    "totalGroups": 75,
+    "totalSchedulesSaved": 525,
     "errorsCount": 0,
-    "durationSec": 253.8,
-    "finishedAt": "2026-12-13T23:27:25.002Z"
+    "durationSec": 287.1,
+    "finishedAt": "2026-12-16T18:39:24.710Z"
   },
   "targetWeeks": [
     {
