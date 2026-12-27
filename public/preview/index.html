@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Расписание · МГЭИ БГУ</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#131713;--acid:#d2fc60;--line:#cbd0c5;--paper:#f5f6ef}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px Arial,sans-serif}
+main{width:min(1120px,92%);margin:auto}
+header,footer,.row,nav,.brand,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:74px;border-bottom:1px solid var(--ink)}
+.brand{font-size:21px;letter-spacing:-1px;font-weight:800}
+.logo{width:33px;height:29px;transform:skew(-22deg);background:repeating-linear-gradient(90deg,currentColor 0 8px,transparent 8px 12px);margin-left:5px}
+a{color:inherit;text-underline-offset:4px}
+header a,footer,small{font-size:14px}
+.hero{position:relative;isolation:isolate;padding:42px 0 36px}
+canvas{position:absolute;height:118%;width:35%;right:0;top:-9%;z-index:-1;object-fit:contain;filter:drop-shadow(0 13px 10px #28300826)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(42px,8.7vw,106px);letter-spacing:-.075em;line-height:1.04;margin:12px 0 25px}
+.kicker,time,.date,footer{font-family:ui-monospace,monospace}
+.kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+button,select{font:inherit;color:inherit;background:transparent;cursor:pointer;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px}
+select{background:var(--ink);color:white;font-weight:bold;max-width:48%}
+button:hover{background:#e2e8d8}
+button:disabled{opacity:.35;cursor:default}
+.controls{justify-content:flex-start;flex-wrap:wrap}
+#faculty{max-width:65%;margin-top:12px;color:#565e52;line-height:1.4}
+nav{border-top:1px solid var(--line);padding:16px 0}
+#week{font-weight:bold;font-size:20px;letter-spacing:-.04em}
+#days{display:grid;grid-template-columns:repeat(7,1fr);background:var(--ink);color:white;border-radius:14px;padding:6px;gap:3px}
+#days button{border:0;padding:14px 0;display:grid;gap:6px;position:relative}
+#days button:hover{background:#343b31}
+#days button[aria-pressed=true]{background:var(--acid);color:var(--ink)}
+#days button[aria-current=date]:after{content:'';position:absolute;top:10%;right:10%;width:6px;height:6px;border-radius:100%;background:currentColor}
+.date{font-size:26px;font-weight:600}
+.row{margin:32px 0 16px}
+h2{font-size:clamp(26px,4vw,42px);letter-spacing:-.055em}
+article{border-top:1px solid var(--line);display:grid;grid-template-columns:18% 1fr 19%;padding:24px 12px;gap:14px;align-items:start}
+article.live{background:var(--acid)}
+time{font-size:24px;letter-spacing:-.05em;font-weight:bold}
+time small{display:block;color:#545e51;margin-top:6px;letter-spacing:0}
+h3{font-size:clamp(20px,2.4vw,28px);letter-spacing:-.035em;line-height:1.13}
+article p{margin-top:8px;line-height:1.42;color:#474e45}
+.room{text-align:right;font-size:18px;font-weight:600}
+#list{min-height:165px;overflow-wrap:anywhere}
+.empty{border-top:1px solid var(--line);padding:28px 0;line-height:1.6}
+footer{border-top:1px solid var(--ink);padding:22px 0 38px;flex-wrap:wrap;color:#525b4e}
+@media(max-width:680px){
+header{height:60px}.brand{font-size:17px}header a{font-size:12px}.hero{padding:27px 0 20px}
+canvas{width:29%;height:118px;top:0;right:-2%}h1{font-size:9.6vw;margin:10px 0 24px}
+.kicker{font-size:10px}#faculty{max-width:100%;font-size:13px}
+#week{font-size:16px}.controls{gap:6px}button,select{padding:0 10px;font-size:14px}
+#days{padding:4px;gap:1px}#days button{padding:10px 0;font-size:12px}.date{font-size:20px}
+article{grid-template-columns:64px 1fr;padding:18px 4px;gap:10px}time{font-size:18px}.room{grid-column:2;text-align:left;font-size:15px}article p{font-size:14px}.row{margin:24px 0 12px}footer{font-size:12px}
+}
+</style>
+<main>
+<header><div class="brand"><i class="logo"></i>МГЭИ БГУ</div><a href="../">Основная версия ↗</a></header>
+<section class="hero">
+<canvas width="720" height="600" aria-hidden="true"></canvas>
+<div class="kicker">Сахаровский институт</div>
+<h1>Расписание</h1>
+<div class="controls"><select id="group" aria-label="Группа"></select><button id="today">Сегодня</button></div>
+<p id="faculty"></p>
+</section>
+<nav aria-label="Недели"><span id="week"></span><div class="controls"><button id="prev" aria-label="Прошлая неделя">←</button><button id="next" aria-label="Следующая неделя">→</button></div></nav>
+<div id="days"></div>
+<div class="row"><h2 id="heading"></h2><small id="count"></small></div>
+<section id="list" aria-live="polite">Загрузка…</section>
+<footer><span id="stamp"></span><a href="https://rsp.iseu.by/">Источник · МГЭИ ↗</a></footer>
+</main>
+<script type="module">
+const $=id=>document.getElementById(id)
+const names=['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье']
+const day=86400000
+const now=()=>new Date(Date.now()+10800000)
+const midnight=()=>Math.floor(+now()/day)*day
+const monday=t=>t-((new Date(t).getUTCDay()+6)%7)*day
+const fmt=(t,opt={day:'numeric',month:'long'})=>new Date(t).toLocaleDateString('ru-RU',{...opt,timeZone:'UTC'})
+let date=midnight(),weeks=[],groups=[],schedule,request=0,baseDay=date
+function el(tag,txt,cls=''){
+ const e=document.createElement(tag);e.className=cls;e.textContent=txt;return e
+}
+async function json(path){
+ const r=await fetch('../data/'+path+'.json',{cache:'no-cache'})
+ if(!r.ok)throw Error(r.status)
+ return r.json()
+}
+function notice(msg,action,label='Повторить'){
+ const box=el('div',msg,'empty')
+ if(action){const b=el('button',label);b.onclick=action;box.append(el('br',''),b)}
+ $('list').replaceChildren(box)
+}
+async function init(){
+ try{
+ const meta=await json('meta')
+ groups=meta.allGroups
+ weeks=meta.targetWeeks.map(w=>{
+ const [d,m,y]=w.text.split('.').map(Number)
+ return {t:Date.UTC(y,m-1,d),key:w.text}
+ }).sort((a,b)=>a.t-b.t)
+ if(!groups.length||!weeks.length)throw Error()
+ let saved=$('group').value
+ try{saved=saved||localStorage.getItem('preview-group')||JSON.parse(localStorage.getItem('iseu_schedule_v2')||'{}').group}catch{}
+ $('group').replaceChildren(...groups.map(g=>new Option(g.groupName,g.groupId)))
+ if(groups.some(g=>g.groupId===saved))$('group').value=saved
+ $('stamp').textContent='Обновлено '+meta.updatedAtFormatted+' · Минск'
+ load()
+ }catch{notice('Не удалось получить список групп. ',init)}
+}
+function calendar(){
+ const start=monday(date)
+ $('prev').disabled=!weeks.some(w=>w.t<start)
+ $('next').disabled=!weeks.some(w=>w.t>start)
+ $('week').textContent=fmt(start)+' — '+fmt(start+6*day)
+ $('days').replaceChildren(...['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map((n,i)=>{
+ const t=start+i*day,b=el('button',n)
+ b.append(el('span',new Date(t).getUTCDate(),'date'))
+ b.setAttribute('aria-pressed',String(t===date))
+ if(t===midnight())b.setAttribute('aria-current','date')
+ b.onclick=()=>{date=t;calendar();if(schedule)render()}
+ return b
+ }))
+ $('heading').textContent=names[(date-start)/day]+', '+fmt(date)
+ $('count').textContent=''
+}
+async function load(){
+ const id=++request,g=groups.find(g=>g.groupId===$('group').value)
+ if(!g)return
+ $('faculty').textContent=[g.facName,g.course+' курс',g.depName].join(' · ')
+ schedule=null;calendar()
+ const w=weeks.find(w=>w.t===monday(date))
+ if(!w)return notice('На эту неделю пока нет данных.')
+ notice('Загрузка…')
+ try{
+ const data=await json('parsed/'+g.groupId+'_'+w.key)
+ if(request!==id)return
+ schedule=data;render()
+ }catch{if(request===id)notice('Не удалось загрузить неделю. ',load)}
+}
+function render(){
+ const index=(date-monday(date))/day
+ const entries=schedule.days?.[names[index]]||[]
+ $('count').textContent=entries.length?'Занятий: '+entries.length:''
+ if(!entries.length){
+ const later=names.findIndex((n,i)=>i>index&&schedule.days?.[n]?.length)
+ return notice(schedule.message||'На этот день занятий в расписании нет.',later>=0?()=>$('days').children[later].click():null,'К следующему занятию')
+ }
+ $('list').replaceChildren(...entries.map(c=>{
+ const [a,b]=c.time.split(/\s*[-–—]\s*/)
+ const current=now().toISOString().slice(11,16)
+ const live=date===midnight()&&a.padStart(5,'0')<=current&&current<b?.padStart(5,'0')
+ const row=el('article','',live?'live':''),time=el('time',a),info=el('div','')
+ if(b)time.append(el('small',b))
+ if(live)info.append(el('div','Сейчас','kicker'))
+ info.append(el('h3',c.subject),el('p',[c.teacher,c.subgroup].filter(Boolean).join(' · ')))
+ for(const topic of c.topics||[])info.append(el('p',topic))
+ row.append(time,info,el('div',c.room,'room'))
+ return row
+ }))
+}
+function move(dir){
+ const start=monday(date),w=dir>0?weeks.find(w=>w.t>start):weeks.filter(w=>w.t<start).pop()
+ if(w){date=w.t;load()}
+}
+$('prev').onclick=()=>move(-1)
+$('next').onclick=()=>move(1)
+$('today').onclick=()=>{date=midnight();load()}
+$('group').onchange=()=>{try{localStorage.setItem('preview-group',$('group').value)}catch{}load()}
+function tick(){
+ if(baseDay!==midnight()){if(date===baseDay)date=midnight();baseDay=midnight();init()}
+ else if(schedule)render()
+}
+setInterval(tick,60000)
+setInterval(init,3600000)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()})
+init()
+</script>
+<script type="module">
+// A ribbed trefoil built from depth-sorted, shaded cross sections.
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d')
+const {sin,cos,PI}=Math
+function draw(turn){
+ const rings=[]
+ for(let i=0;i<330;i++){
+ const t=i*2*PI/330,r=170+66*cos(3*t),a=2*t+turn-.48
+ const x=r*cos(a),y=r*sin(a),z=96*sin(3*t)
+ rings.push([360+x,300+y*.83-z*.55,y*.55+z*.83,i])
+ }
+ ctx.clearRect(0,0,720,600)
+ for(const [x,y,z,i] of rings.sort((a,b)=>a[2]-b[2])){
+ const radius=58+z*.045
+ const g=ctx.createRadialGradient(x-20,y-29,2,x,y,radius)
+ const light=Math.max(0,Math.min(1,(z+180)/360))
+ const color=(v)=>'hsl(78 89% '+v+'%)'
+ g.addColorStop(0,color(55+light*40))
+ g.addColorStop(.46,color(24+light*44))
+ g.addColorStop(.89,color(6+light*13))
+ g.addColorStop(1,color(i%3?7:61))
+ ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,radius,0,2*PI);ctx.fill()
+ }
+}
+draw(0)
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ let frame
+ document.querySelector('.hero').onpointermove=e=>{
+ cancelAnimationFrame(frame)
+ frame=requestAnimationFrame(()=>draw((e.clientX/innerWidth-.5)*.45))
+ }
+}
+</script>
+</html>
