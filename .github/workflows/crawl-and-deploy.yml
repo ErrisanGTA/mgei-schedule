@@ -8,7 +8,7 @@ on:
     - cron: '17 3 * * *'
   push:
     branches: [main]
-    paths: ['public/preview/**', 'teachers.mjs']
+    paths: ['public/preview/**']
 
 # Single crawl at a time
 concurrency:
