@@ -1,0 +1,17 @@
+name: Check teacher timetable format
+on:
+  push:
+    paths: ['.github/workflows/check-teacher-source.yml']
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          node <<'JS'
+          fetch('http://rsp.iseu.by/Raspisanie/TimeTable/umuteachers.aspx').then(r=>r.text()).then(s=>{
+            for(const m of s.matchAll(/<select[^>]*>([\s\S]*?)<\/select>/gi))
+              console.log('FORM',m[0].split('>')[0].slice(0,200),m[1].match(/<option/gi)?.length,m[1].trim().slice(0,120))
+            console.log('BUTTON',s.match(/<input[^>]*type="submit"[^>]*>/gi))
+          })
+          JS
