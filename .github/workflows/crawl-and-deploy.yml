@@ -3,9 +3,12 @@ name: Crawl & Deploy
 on:
   # Manual trigger from GitHub UI
   workflow_dispatch:
-  # Schedule: Wed, Fri, Sat, Sun — 08:00 UTC (11:00 Minsk time)
+  # Daily at 06:17 in Minsk (UTC+3)
   schedule:
-    - cron: '0 8 * * 3,5,6,0'
+    - cron: '17 3 * * *'
+  push:
+    branches: [main]
+    paths: ['public/preview/**']
 
 # Single crawl at a time
 concurrency:
