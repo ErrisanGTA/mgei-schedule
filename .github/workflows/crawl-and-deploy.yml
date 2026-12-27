@@ -8,7 +8,7 @@ on:
     - cron: '17 3 * * *'
   push:
     branches: [main]
-    paths: ['public/preview/**']
+    paths: ['public/preview/**', 'teachers.mjs']
 
 # Single crawl at a time
 concurrency:
@@ -40,6 +40,7 @@ jobs:
         run: npm ci
 
       - name: Crawl schedule data
+        if: github.event_name != 'push'
         run: node crawler.js
         env:
           CACHE_DIR: ${{ github.workspace }}/public/data
@@ -53,8 +54,18 @@ jobs:
           rm -rf public/data/html public/data/snapshots
           echo "Parsed schedule files: $(ls public/data/parsed | wc -l)"
 
+      - name: Refresh teacher preview
+        run: |
+          if ! node teachers.mjs; then
+            echo "::warning::Teacher feed unavailable, restoring the previous snapshot"
+            git restore public/preview/teachers || exit 1
+            test -s public/preview/teachers/meta.json
+          fi
+
       - name: Build site
-        run: npm run build
+        run: |
+          npm run build
+          cp dist/preview/index.html dist/preview/teachers.html
 
       - name: Commit updated data to main
         # Only push when the crawl produced changes (and never on manual runs from non-main branches)
@@ -62,7 +73,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add public/data
+          git add public/data public/preview/teachers
           if git diff --cached --quiet; then
             echo "No data changes to commit"
           else
