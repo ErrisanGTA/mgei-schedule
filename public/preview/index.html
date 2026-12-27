@@ -1,9 +1,11 @@
 <!doctype html>
 <html lang="ru">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no">
 <title>Расписание · МГЭИ БГУ</title>
 <style>
+html,body{touch-action:pan-x pan-y}
+select#group{font-size:16px}
 *{box-sizing:border-box}
 :root{color-scheme:dark;--muted:#a6aec4;--accent:#ffab87;--edge:#303448}
 body{margin:0;background:#10121c;color:#f6f6fc;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -221,4 +223,20 @@ setInterval(tick,60000)
 setInterval(init,3600000)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()})
 init()
-</script></html>
+</script><script>
+function preventZoom(event){
+ if(event.cancelable)event.preventDefault()
+}
+document.addEventListener('gesturestart',preventZoom,{passive:false})
+document.addEventListener('gesturechange',preventZoom,{passive:false})
+document.addEventListener('touchmove',event=>{
+ if(event.touches.length>1)preventZoom(event)
+},{passive:false})
+document.addEventListener('wheel',event=>{
+ if(event.ctrlKey||event.metaKey)preventZoom(event)
+},{passive:false})
+document.addEventListener('keydown',event=>{
+ if((event.ctrlKey||event.metaKey)&&['+','='].includes(event.key))preventZoom(event)
+})
+</script>
+</html>
