@@ -5,60 +5,76 @@
 <title>Расписание · МГЭИ БГУ</title>
 <style>
 *{box-sizing:border-box}
-:root{--ink:#131713;--acid:#d2fc60;--line:#cbd0c5;--paper:#f5f6ef}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px Arial,sans-serif}
-main{width:min(1120px,92%);margin:auto}
+:root{color-scheme:dark;--muted:#a6aec4;--accent:#ffab87;--edge:#303448}
+body{margin:0;background:#10121c;color:#f6f6fc;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(980px,92%);margin:auto}
 header,footer,.row,nav,.brand,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px}
-header{height:74px;border-bottom:1px solid var(--ink)}
-.brand{font-size:21px;letter-spacing:-1px;font-weight:800}
-.logo{width:33px;height:29px;transform:skew(-22deg);background:repeating-linear-gradient(90deg,currentColor 0 8px,transparent 8px 12px);margin-left:5px}
-a{color:inherit;text-underline-offset:4px}
-header a,footer,small{font-size:14px}
-.hero{position:relative;isolation:isolate;padding:42px 0 36px}
-canvas{position:absolute;height:118%;width:35%;right:0;top:-9%;z-index:-1;object-fit:contain;filter:drop-shadow(0 13px 10px #28300826)}
+header{height:74px}
+.brand{font-size:18px;font-weight:750;letter-spacing:-.6px}
+.logo{width:28px;height:24px;background:var(--accent);clip-path:polygon(0 20%,45% 5%,45% 88%,0 100%,0 20%,55% 5%,100% 20%,100% 100%,55% 88%,55% 5%)}
+a{color:inherit;text-underline-offset:4px;text-decoration:none}
+a:hover{text-decoration:underline}
+header a,footer,small{font-size:14px;color:var(--muted)}
+.hero{position:relative;background:radial-gradient(ellipse at 87% 90%,#59579c,transparent 52%),linear-gradient(115deg,#22273e,#343556);border-radius:26px;padding:32px 38px;overflow:hidden}
+.hero:before{content:'';position:absolute;width:420px;height:420px;right:-60px;top:-100px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 18px,#ffffff14 19px 20px);pointer-events:none}
+.book{position:absolute;right:11%;top:19%;width:150px;height:156px;transform:perspective(500px) rotateY(-22deg) rotateX(17deg) rotateZ(12deg);background:linear-gradient(140deg,#fff,#e0daef);color:#24243e;border-radius:20px;box-shadow:1px 3px #bab6ce,2px 6px white,3px 9px #aaa4c1,4px 12px #ece9fa,5px 16px #a19cb7,10px 32px 32px #14142e8c;text-align:center;transition:transform .35s}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.book:hover{transform:perspective(500px) rotateY(8deg) rotateX(9deg) rotateZ(-5deg)}}
+#month{display:block;background:linear-gradient(#ffb591,#ff825f);border-radius:20px 20px 0 0;padding:17px 0 7px;font-size:13px;font-weight:800;letter-spacing:1px}
+#sheet{font-size:84px;font-weight:800;letter-spacing:-5px;line-height:1.23}
+.book:before,.book:after{content:'';position:absolute;top:-14px;left:25px;height:30px;width:13px;background:linear-gradient(90deg,#64667b,#fff,#76758b);border-radius:10px;box-shadow:0 3px 3px #43283c80}
+.book:after{left:auto;right:25px}
 h1,h2,h3,p{margin:0}
-h1{font-size:clamp(42px,8.7vw,106px);letter-spacing:-.075em;line-height:1.04;margin:12px 0 25px}
-.kicker,time,.date,footer{font-family:ui-monospace,monospace}
-.kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-button,select{font:inherit;color:inherit;background:transparent;cursor:pointer;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px}
-select{background:var(--ink);color:white;font-weight:bold;max-width:48%}
-button:hover{background:#e2e8d8}
+h1{font-size:clamp(34px,6vw,66px);letter-spacing:-.055em;line-height:1.1;margin:7px 0 20px}
+.kicker{font-size:12px;letter-spacing:.11em;text-transform:uppercase;color:#d4d3ff;font-weight:600}
+button,select{font:inherit;color:inherit;background:#232636;cursor:pointer;border:0;border-radius:13px;min-height:44px;padding:0 15px}
+select{background:#f6f5ff;color:#181827;font-weight:700;max-width:54%}
+button:hover{background:#373950}
 button:disabled{opacity:.35;cursor:default}
-.controls{justify-content:flex-start;flex-wrap:wrap}
-#faculty{max-width:65%;margin-top:12px;color:#565e52;line-height:1.4}
-nav{border-top:1px solid var(--line);padding:16px 0}
-#week{font-weight:bold;font-size:20px;letter-spacing:-.04em}
-#days{display:grid;grid-template-columns:repeat(7,1fr);background:var(--ink);color:white;border-radius:14px;padding:6px;gap:3px}
-#days button{border:0;padding:14px 0;display:grid;gap:6px;position:relative}
-#days button:hover{background:#343b31}
-#days button[aria-pressed=true]{background:var(--acid);color:var(--ink)}
-#days button[aria-current=date]:after{content:'';position:absolute;top:10%;right:10%;width:6px;height:6px;border-radius:100%;background:currentColor}
-.date{font-size:26px;font-weight:600}
-.row{margin:32px 0 16px}
-h2{font-size:clamp(26px,4vw,42px);letter-spacing:-.055em}
-article{border-top:1px solid var(--line);display:grid;grid-template-columns:18% 1fr 19%;padding:24px 12px;gap:14px;align-items:start}
-article.live{background:var(--acid)}
-time{font-size:24px;letter-spacing:-.05em;font-weight:bold}
-time small{display:block;color:#545e51;margin-top:6px;letter-spacing:0}
-h3{font-size:clamp(20px,2.4vw,28px);letter-spacing:-.035em;line-height:1.13}
-article p{margin-top:8px;line-height:1.42;color:#474e45}
-.room{text-align:right;font-size:18px;font-weight:600}
-#list{min-height:165px;overflow-wrap:anywhere}
-.empty{border-top:1px solid var(--line);padding:28px 0;line-height:1.6}
-footer{border-top:1px solid var(--ink);padding:22px 0 38px;flex-wrap:wrap;color:#525b4e}
+.controls{justify-content:flex-start;gap:8px}
+#today{background:#ffffff1a;border:1px solid #ffffff36}
+#faculty{max-width:67%;margin-top:12px;color:#d1d4e5;line-height:1.4;font-size:14px}
+nav{padding:22px 0 16px}
+#week{font-weight:600;font-size:21px;letter-spacing:-.035em}
+#days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px}
+#days button{padding:14px 0;display:grid;gap:6px;position:relative;color:var(--muted);background:#1c1f2e;border:1px solid transparent;border-radius:17px}
+#days button:hover{border-color:#9c9abb}
+#days button[aria-current=date]{border-color:var(--accent)}
+#days button[aria-pressed=true]{background:var(--accent);color:#351e1c}
+.date{font-size:29px;font-weight:700;color:white}
+[aria-pressed=true] .date{color:inherit}
+.qty{font-size:14px;white-space:nowrap}
+.row{margin:30px 0 16px}
+h2{font-size:clamp(21px,3vw,32px);letter-spacing:-.04em}
+article{display:grid;grid-template-columns:95px 1fr auto 44px;padding:22px 16px;gap:18px;align-items:center;border:1px solid transparent;border-radius:18px;background:#1a1d2b;margin-bottom:10px}
+article.chosen{border-color:var(--accent)}
+article.live{background:#30314c}
+time{font-size:21px;letter-spacing:-.035em;font-weight:650;font-variant-numeric:tabular-nums;border-right:2px solid #ad9df6}
+article:nth-child(even) time{border-color:var(--accent)}
+time small{display:block;margin-top:5px;font-weight:400}
+h3{font-size:clamp(17px,2.1vw,22px);letter-spacing:-.025em;line-height:1.24}
+article p{margin-top:6px;line-height:1.42;color:var(--muted);font-size:14px}
+.room{color:#d2c9ff;font-weight:600}
+.pin{font-size:26px;color:var(--muted);padding:0;background:transparent}
+.pin[aria-pressed=true]{color:var(--accent)}
+#list{min-height:150px;overflow-wrap:anywhere}
+.empty{padding:25px;text-align:center;background:#191c29;border-radius:20px;color:var(--muted)}
+.empty button{margin-top:14px;color:white}
+footer{padding:24px 0 38px;flex-wrap:wrap}
 @media(max-width:680px){
-header{height:60px}.brand{font-size:17px}header a{font-size:12px}.hero{padding:27px 0 20px}
-canvas{width:29%;height:118px;top:0;right:-2%}h1{font-size:9.6vw;margin:10px 0 24px}
-.kicker{font-size:10px}#faculty{max-width:100%;font-size:13px}
-#week{font-size:16px}.controls{gap:6px}button,select{padding:0 10px;font-size:14px}
-#days{padding:4px;gap:1px}#days button{padding:10px 0;font-size:12px}.date{font-size:20px}
-article{grid-template-columns:64px 1fr;padding:18px 4px;gap:10px}time{font-size:18px}.room{grid-column:2;text-align:left;font-size:15px}article p{font-size:14px}.row{margin:24px 0 12px}footer{font-size:12px}
+header{height:58px}.brand{font-size:16px}header a{font-size:12px}.hero{padding:21px 16px;border-radius:20px}
+.book{scale:.54;transform-origin:top right;right:6%;top:17%}
+h1{font-size:8.3vw;margin:7px 0 18px}.kicker{font-size:9px}#faculty{max-width:100%;font-size:12px;margin-top:16px}
+#week{font-size:16px}button,select{padding:0 10px;font-size:14px}
+#days{gap:4px}#days button{padding:11px 0;font-size:12px;border-radius:11px}.date{font-size:21px}.qty{font-size:clamp(9px,2.85vw,12px);letter-spacing:-.3px}
+.row{margin:22px 0 12px}
+article{grid-template-columns:58px 1fr 32px;padding:14px 8px;gap:6px 10px;align-items:start}time{font-size:17px}.room{grid-column:2;font-size:13px}.pin{grid-column:3;grid-row:1}
+article p{font-size:13px}footer{font-size:12px}
 }
 </style>
 <main>
 <header><div class="brand"><i class="logo"></i>МГЭИ БГУ</div><a href="../">Основная версия ↗</a></header>
 <section class="hero">
-<canvas width="720" height="600" aria-hidden="true"></canvas>
+<div class="book" aria-hidden="true"><span id="month"></span><span id="sheet"></span></div>
 <div class="kicker">Сахаровский институт</div>
 <h1>Расписание</h1>
 <div class="controls"><select id="group" aria-label="Группа"></select><button id="today">Сегодня</button></div>
@@ -79,6 +95,18 @@ const midnight=()=>Math.floor(+now()/day)*day
 const monday=t=>t-((new Date(t).getUTCDay()+6)%7)*day
 const fmt=(t,opt={day:'numeric',month:'long'})=>new Date(t).toLocaleDateString('ru-RU',{...opt,timeZone:'UTC'})
 let date=midnight(),weeks=[],groups=[],schedule,request=0,baseDay=date
+function read(key){try{return localStorage.getItem(key)}catch{return null}}
+function save(key,value){try{localStorage.setItem(key,value)}catch{}}
+const restored=Number(read('preview-date'))
+if(Number(read('preview-session'))===baseDay&&Number.isSafeInteger(restored)&&Math.abs(restored-baseDay)<45*day)date=restored
+function remember(){
+ save('preview-date',String(date))
+ save('preview-session',String(midnight()))
+}
+function total(i){
+ const n=new Set((schedule?.days?.[names[i]]||[]).map(c=>c.time.trim())).size
+ return n+' '+(n%100>=11&&n%100<=14?'пар':n%10===1?'пара':n%10>=2&&n%10<=4?'пары':'пар')
+}
 function el(tag,txt,cls=''){
  const e=document.createElement(tag);e.className=cls;e.textContent=txt;return e
 }
@@ -110,6 +138,9 @@ async function init(){
  }catch{notice('Не удалось получить список групп. ',init)}
 }
 function calendar(){
+ remember()
+ $('sheet').textContent=new Date(date).getUTCDate()
+ $('month').textContent=fmt(date,{month:'long'}).toUpperCase()
  const start=monday(date)
  $('prev').disabled=!weeks.some(w=>w.t<start)
  $('next').disabled=!weeks.some(w=>w.t>start)
@@ -117,6 +148,7 @@ function calendar(){
  $('days').replaceChildren(...['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map((n,i)=>{
  const t=start+i*day,b=el('button',n)
  b.append(el('span',new Date(t).getUTCDate(),'date'))
+ b.append(el('span',schedule?total(i):'—','qty'))
  b.setAttribute('aria-pressed',String(t===date))
  if(t===midnight())b.setAttribute('aria-current','date')
  b.onclick=()=>{date=t;calendar();if(schedule)render()}
@@ -128,6 +160,7 @@ function calendar(){
 async function load(){
  const id=++request,g=groups.find(g=>g.groupId===$('group').value)
  if(!g)return
+
  $('faculty').textContent=[g.facName,g.course+' курс',g.depName].join(' · ')
  schedule=null;calendar()
  const w=weeks.find(w=>w.t===monday(date))
@@ -136,27 +169,39 @@ async function load(){
  try{
  const data=await json('parsed/'+g.groupId+'_'+w.key)
  if(request!==id)return
- schedule=data;render()
+ schedule=data;calendar();render()
  }catch{if(request===id)notice('Не удалось загрузить неделю. ',load)}
 }
 function render(){
  const index=(date-monday(date))/day
  const entries=schedule.days?.[names[index]]||[]
- $('count').textContent=entries.length?'Занятий: '+entries.length:''
+ $('count').textContent=total(index)
  if(!entries.length){
  const later=names.findIndex((n,i)=>i>index&&schedule.days?.[n]?.length)
- return notice(schedule.message||'На этот день занятий в расписании нет.',later>=0?()=>$('days').children[later].click():null,'К следующему занятию')
+ return notice(schedule.message||'На этот день пар нет',later>=0?()=>$('days').children[later].click():weeks.some(w=>w.t>monday(date))?()=>move(1):null,later>=0?'К следующей паре':'Следующая неделя →')
  }
  $('list').replaceChildren(...entries.map(c=>{
+ const key='preview-pair-'+$('group').value+'-'+date
+ const value=JSON.stringify([c.time,c.subject,c.room,c.subgroup])
  const [a,b]=c.time.split(/\s*[-–—]\s*/)
  const current=now().toISOString().slice(11,16)
  const live=date===midnight()&&a.padStart(5,'0')<=current&&current<b?.padStart(5,'0')
  const row=el('article','',live?'live':''),time=el('time',a),info=el('div','')
+ const pin=el('button','','pin')
+ const sync=()=>{
+ const selected=read(key)===value
+ pin.setAttribute('aria-pressed',String(selected))
+ pin.setAttribute('aria-label',(selected?'Снять отметку: ':'Отметить пару: ')+c.subject)
+ pin.textContent=selected?'★':'☆'
+ row.classList.toggle('chosen',selected)
+ }
+ sync()
+ pin.onclick=()=>{save(key,read(key)===value?'':value);render()}
  if(b)time.append(el('small',b))
  if(live)info.append(el('div','Сейчас','kicker'))
  info.append(el('h3',c.subject),el('p',[c.teacher,c.subgroup].filter(Boolean).join(' · ')))
  for(const topic of c.topics||[])info.append(el('p',topic))
- row.append(time,info,el('div',c.room,'room'))
+ row.append(time,info,el('div',c.room.replace(/^ауд\.\s*,?\s*$/,'').trim(),'room'),pin)
  return row
  }))
 }
@@ -170,44 +215,10 @@ $('today').onclick=()=>{date=midnight();load()}
 $('group').onchange=()=>{try{localStorage.setItem('preview-group',$('group').value)}catch{}load()}
 function tick(){
  if(baseDay!==midnight()){if(date===baseDay)date=midnight();baseDay=midnight();init()}
- else if(schedule)render()
+ else if(schedule&&!$('list').contains(document.activeElement))render()
 }
 setInterval(tick,60000)
 setInterval(init,3600000)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()})
 init()
-</script>
-<script type="module">
-// A ribbed trefoil built from depth-sorted, shaded cross sections.
-const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d')
-const {sin,cos,PI}=Math
-function draw(turn){
- const rings=[]
- for(let i=0;i<330;i++){
- const t=i*2*PI/330,r=170+66*cos(3*t),a=2*t+turn-.48
- const x=r*cos(a),y=r*sin(a),z=96*sin(3*t)
- rings.push([360+x,300+y*.83-z*.55,y*.55+z*.83,i])
- }
- ctx.clearRect(0,0,720,600)
- for(const [x,y,z,i] of rings.sort((a,b)=>a[2]-b[2])){
- const radius=58+z*.045
- const g=ctx.createRadialGradient(x-20,y-29,2,x,y,radius)
- const light=Math.max(0,Math.min(1,(z+180)/360))
- const color=(v)=>'hsl(78 89% '+v+'%)'
- g.addColorStop(0,color(55+light*40))
- g.addColorStop(.46,color(24+light*44))
- g.addColorStop(.89,color(6+light*13))
- g.addColorStop(1,color(i%3?7:61))
- ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,radius,0,2*PI);ctx.fill()
- }
-}
-draw(0)
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
- let frame
- document.querySelector('.hero').onpointermove=e=>{
- cancelAnimationFrame(frame)
- frame=requestAnimationFrame(()=>draw((e.clientX/innerWidth-.5)*.45))
- }
-}
-</script>
-</html>
+</script></html>
