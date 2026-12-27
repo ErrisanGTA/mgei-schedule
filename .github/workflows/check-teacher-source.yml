@@ -9,9 +9,14 @@ jobs:
     steps:
       - run: |
           node <<'JS'
-          fetch('http://rsp.iseu.by/Raspisanie/TimeTable/umuteachers.aspx').then(r=>r.text()).then(s=>{
-            for(const m of s.matchAll(/<select[^>]*>([\s\S]*?)<\/select>/gi))
-              console.log('FORM',m[0].split('>')[0].slice(0,200),m[1].match(/<option/gi)?.length,m[1].trim().slice(0,120))
-            console.log('BUTTON',s.match(/<input[^>]*type="submit"[^>]*>/gi))
+          const url='http://rsp.iseu.by/Raspisanie/TimeTable/umuteachers.aspx'
+          fetch(url).then(r=>r.text()).then(async s=>{
+            const body=new URLSearchParams()
+            for(const [tag] of s.matchAll(/<input[^>]*type="hidden"[^>]*>/gi))body.set(tag.match(/name="([^"]+)"/)?.[1],tag.match(/value="([^"]*)"/)?.[1]||'')
+            body.set('DropDownList1',s.match(/value="(-?\d+)">Лебедева Галина/)?.[1]||'-414')
+            body.set('ddlWeek','21.12.2026 0:00:00')
+            body.set('Show','Показать')
+            const out=await (await fetch(url,{method:'POST',body})).text()
+            console.log('TABLE',out.match(/<table[^>]*>/gi),out.match(/<tr[^>]*>[\s\S]*?<\/tr>/gi)?.slice(0,4).join('').slice(0,2200))
           })
           JS
