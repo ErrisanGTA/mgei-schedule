@@ -122,6 +122,7 @@ function remember(){
 }
 function total(i){
  const n=new Set((schedule?.days?.[names[i]]||[]).map(c=>c.time.trim())).size
+ if(!n&&schedule?.fallback)return '—'
  return n+' '+(n%100>=11&&n%100<=14?'пар':n%10===1?'пара':n%10>=2&&n%10<=4?'пары':'пар')
 }
 function el(tag,txt,cls=''){
@@ -187,6 +188,7 @@ async function load(){
  const data=staff?(await json('weeks/'+w.key))[g.groupId]:await json('parsed/'+g.groupId+'_'+w.key)
  if(!data)throw Error('Missing timetable')
  if(request!==id)return
+ if(staff&&data.fallback)$('faculty').textContent+=' · По расписаниям групп, возможны пропуски'
  schedule=data;calendar();render()
  }catch{if(request===id)notice('Не удалось загрузить неделю. ',load)}
 }
@@ -196,7 +198,7 @@ function render(){
  $('count').textContent=total(index)
  if(!entries.length){
  const later=names.findIndex((n,i)=>i>index&&schedule.days?.[n]?.length)
- return notice(schedule.message||'На этот день пар нет',later>=0?()=>$('days').children[later].click():weeks.some(w=>w.t>monday(date))?()=>move(1):null,later>=0?'К следующей паре':'Следующая неделя →')
+ return notice(schedule.message||(schedule.fallback?'В расписаниях групп на этот день пары не найдены':'На этот день пар нет'),later>=0?()=>$('days').children[later].click():weeks.some(w=>w.t>monday(date))?()=>move(1):null,later>=0?'К следующей паре':'Следующая неделя →')
  }
  $('list').replaceChildren(...entries.map(c=>{
  const key=prefix+'pair-'+$('group').value+'-'+date
