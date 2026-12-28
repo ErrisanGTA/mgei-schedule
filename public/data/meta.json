@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-27T17:17:56.675Z",
-  "updatedAtFormatted": "27.12.2026, 20:17",
+  "updatedAt": "2026-12-28T11:17:30.171Z",
+  "updatedAtFormatted": "28.12.2026, 14:17",
   "faculties": [
     {
       "value": "2",
@@ -429,6 +429,11 @@
         "value": "280",
         "text": "А31ЭК2",
         "selected": false
+      },
+      {
+        "value": "393",
+        "text": "А42МД1.4",
+        "selected": false
       }
     ],
     "4_2_5": [],
@@ -450,7 +455,22 @@
     "4_3_4": [
       {
         "value": "319",
-        "text": "А42МД1",
+        "text": "А42МД1/1",
+        "selected": false
+      },
+      {
+        "value": "391",
+        "text": "А42МД1/2",
+        "selected": false
+      },
+      {
+        "value": "392",
+        "text": "А42МД1/3",
+        "selected": false
+      },
+      {
+        "value": "394",
+        "text": "А42МД1/4",
         "selected": false
       }
     ],
@@ -1093,6 +1113,15 @@
     {
       "fac": "4",
       "facName": "Факультет экологической медицины",
+      "dep": "2",
+      "depName": "дневная форма",
+      "course": "4",
+      "groupId": "393",
+      "groupName": "А42МД1.4"
+    },
+    {
+      "fac": "4",
+      "facName": "Факультет экологической медицины",
       "dep": "3",
       "depName": "заочная форма",
       "course": "2",
@@ -1115,7 +1144,34 @@
       "depName": "заочная форма",
       "course": "4",
       "groupId": "319",
-      "groupName": "А42МД1"
+      "groupName": "А42МД1/1"
+    },
+    {
+      "fac": "4",
+      "facName": "Факультет экологической медицины",
+      "dep": "3",
+      "depName": "заочная форма",
+      "course": "4",
+      "groupId": "391",
+      "groupName": "А42МД1/2"
+    },
+    {
+      "fac": "4",
+      "facName": "Факультет экологической медицины",
+      "dep": "3",
+      "depName": "заочная форма",
+      "course": "4",
+      "groupId": "392",
+      "groupName": "А42МД1/3"
+    },
+    {
+      "fac": "4",
+      "facName": "Факультет экологической медицины",
+      "dep": "3",
+      "depName": "заочная форма",
+      "course": "4",
+      "groupId": "394",
+      "groupName": "А42МД1/4"
     },
     {
       "fac": "4",
@@ -1193,12 +1249,12 @@
     {
       "value": "28.12.2026 0:00:00",
       "text": "28.12.2026",
-      "selected": false
+      "selected": true
     },
     {
       "value": "21.12.2026 0:00:00",
       "text": "21.12.2026",
-      "selected": true
+      "selected": false
     },
     {
       "value": "14.12.2026 0:00:00",
@@ -1736,15 +1792,20 @@
       "selected": false
     }
   ],
-  "currentWeek": "21.12.2026 0:00:00",
+  "currentWeek": "28.12.2026 0:00:00",
   "stats": {
-    "totalGroups": 75,
-    "totalSchedulesSaved": 525,
+    "totalGroups": 79,
+    "totalSchedulesSaved": 553,
     "errorsCount": 0,
-    "durationSec": 232.9,
-    "finishedAt": "2026-12-27T17:21:48.877Z"
+    "durationSec": 315.7,
+    "finishedAt": "2026-12-28T11:22:45.166Z"
   },
   "targetWeeks": [
+    {
+      "value": "25.01.2027 0:00:00",
+      "text": "25.01.2027",
+      "selected": false
+    },
     {
       "value": "18.01.2027 0:00:00",
       "text": "18.01.2027",
@@ -1763,21 +1824,16 @@
     {
       "value": "28.12.2026 0:00:00",
       "text": "28.12.2026",
-      "selected": false
+      "selected": true
     },
     {
       "value": "21.12.2026 0:00:00",
       "text": "21.12.2026",
-      "selected": true
+      "selected": false
     },
     {
       "value": "14.12.2026 0:00:00",
       "text": "14.12.2026",
-      "selected": false
-    },
-    {
-      "value": "07.12.2026 0:00:00",
-      "text": "07.12.2026",
       "selected": false
     }
   ]
